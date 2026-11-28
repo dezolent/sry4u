@@ -21,3 +21,14 @@ export function imageSource(publicPath:string):ImageMetadata {
  if(!source)throw new Error(`Missing source image: ${publicPath}`);
  return source;
 }
+
+export function sharingImageProps(image:string,imageAlt:string) {
+ const {width,height,format}=imageSource(image);
+ return {
+  image,
+  imageAlt,
+  imageWidth:width,
+  imageHeight:height,
+  imageType:`image/${format==='jpg'?'jpeg':format}`,
+ };
+}

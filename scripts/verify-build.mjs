@@ -1,19 +1,21 @@
 import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';import {songs} from '../src/data/songs.ts';import {albums} from '../src/data/albums.ts';
+import sharp from 'sharp';
+import coverPaths from '../src/data/cover-paths.json' with {type:'json'};
 await assert.rejects(fs.access('public/images/optimized'),{code:'ENOENT'});
 const root='dist';const sitemap=await fs.readFile(`${root}/sitemap-0.xml`,'utf8');const headers=await fs.readFile(`${root}/_headers`,'utf8');
-function verifySharingImage(html,route){
- const image='https://sry4u.com/images/og-sry4u.jpg';
- assert.ok(html.includes(`property="og:image" content="${image}"`),`Default OG image: ${route}`);
- assert.ok(html.includes(`name="twitter:image" content="${image}"`),`Default Twitter image: ${route}`);
+async function verifySharingImage(html,route,imagePath='/images/og-sry4u.jpg'){
+ const image=new URL(imagePath,'https://sry4u.com').href;
+ assert.ok(html.includes(`property="og:image" content="${image}"`),`OG image: ${route} should use ${imagePath}`);
+ assert.ok(html.includes(`name="twitter:image" content="${image}"`),`Twitter image: ${route} should use ${imagePath}`);
  assert.equal([...html.matchAll(/property="og:image"/g)].length,1,`Single OG image: ${route}`);
- for(const [property,value] of [['type','image/jpeg'],['width','1200'],['height','630']])assert.ok(html.includes(`property="og:image:${property}" content="${value}"`),`OG image ${property}: ${route}`);
+ const {mediaType,autoOrient:{width,height}}=await sharp(path.join(root,imagePath)).metadata();
+ for(const [property,value] of [['type',mediaType],['width',width],['height',height]])assert.ok(html.includes(`property="og:image:${property}" content="${value}"`),`OG image ${property}: ${route}`);
 }
-await fs.access(`${root}/images/og-sry4u.jpg`);
-async function verifyPage(route,title){
+async function verifyPage(route,title,imagePath){
  const file=route==='/'?'index.html':`${route.replace(/^\//,'')}index.html`;const html=await fs.readFile(path.join(root,file),'utf8');
  assert.ok(html.includes('<title>')&&html.includes(title),`Title: ${route}`);
  assert.ok(html.includes(`href="https://sry4u.com${route}"`),`Canonical: ${route}`);
- verifySharingImage(html,route);
+ await verifySharingImage(html,route,imagePath);
  assert.ok(!html.includes('/images/optimized/'),`Obsolete image path: ${route}`);
  assert.ok(html.includes('src="/_astro/'),`Astro image output: ${route}`);
  for(const [_,attrs,body]of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
@@ -41,11 +43,11 @@ for(const entry of collection.mainEntity.itemListElement){
  await fs.access(path.join(root,new URL(video.thumbnailUrl).pathname));
  await fs.access(path.join(root,route.replace(/\/$/,'.md')));
 }
-for(const song of songs){const html=await verifyPage(`/music/${song.id}/`,'SRY4U');assert.ok(html.includes(song.title.replace(/&/g,'&amp;'))||html.includes(song.title));const md=await fs.readFile(`${root}/music/${song.id}.md`,'utf8');assert.ok(md.includes(song.title));for(const link of song.streamingLinks||[])assert.ok(md.includes(link.url));}
-for(const album of albums){await verifyPage(`/music/albums/${album.id}/`,'SRY4U');await fs.access(`${root}/music/albums/${album.id}.md`);for(const id of album.songIds)assert.ok(songs.some(s=>s.id===id));}
+for(const song of songs){const html=await verifyPage(`/music/${song.id}/`,'SRY4U',coverPaths[song.id]);assert.ok(html.includes(song.title.replace(/&/g,'&amp;'))||html.includes(song.title));const md=await fs.readFile(`${root}/music/${song.id}.md`,'utf8');assert.ok(md.includes(song.title));for(const link of song.streamingLinks||[])assert.ok(md.includes(link.url));}
+for(const album of albums){await verifyPage(`/music/albums/${album.id}/`,'SRY4U',coverPaths[album.id]);await fs.access(`${root}/music/albums/${album.id}.md`);for(const id of album.songIds)assert.ok(songs.some(s=>s.id===id));}
 for(const name of ['index.md','music.md','videos.md','epk.md','robots.txt','llms.txt','404.html'])await fs.access(`${root}/${name}`);
 assert.ok(!(await fs.readFile(`${root}/404.html`,'utf8')).includes('name="robots" content="index'));
-verifySharingImage(await fs.readFile(`${root}/404.html`,'utf8'),'/404/');
+await verifySharingImage(await fs.readFile(`${root}/404.html`,'utf8'),'/404/');
 assert.ok(!sitemap.includes('404'));assert.ok(!sitemap.includes('/api/'));assert.ok(!sitemap.includes('.md'));
 // Match secret values without ever printing them or the matching file contents.
 try{

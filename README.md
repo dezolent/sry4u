@@ -67,7 +67,7 @@ The site has keyboard navigation, visible focus, a skip link, reduced-motion sup
 
 Canonical metadata, the default SRY4U sharing image, JSON-LD, sitemap, robots.txt, llms.txt, and Markdown versions share the same content sources. Text routes: `/index.md`, `/music.md`, `/epk.md`, `/music/{id}.md`, and `/music/albums/{id}.md`. Static event structured data is a build snapshot; runtime updates keep the visible event list and its JSON-LD together. Search visibility is not guaranteed by these features.
 
-Every page uses `/images/og-sry4u.jpg` for Open Graph and Twitter previews by default, including song and album fanlinks. To override a particular page, pass `image` to its `Base` layout; optionally set `imageAlt`, `imageWidth`, `imageHeight`, and `imageType` for that artwork:
+Song and album fanlinks use their catalog cover artwork for Open Graph and Twitter previews. Other pages default to `/images/og-sry4u.jpg`. To set a custom preview for a page, pass `image` to its `Base` layout along with the artwork's alt text, dimensions, and MIME type.
 
 ```astro
 <Base
