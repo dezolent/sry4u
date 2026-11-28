@@ -3,6 +3,27 @@ import type { Song } from "./types";
 /** Public catalog checked 2026-10-06 (America/New_York). See SOURCES.md. */
 export const songs: Song[] = [
   {
+    "id": "linkin-park-numb-sry4u-flip",
+    "title": "Linkin Park - Numb (SRY4U FLIP)",
+    "releaseDate": "2026-11-24",
+    "coverArt": "https://i1.sndcdn.com/artworks-jo520pUaOgDi36wB-YH95Hw-t500x500.jpg",
+    "genres": [
+      "Dubstep"
+    ],
+    "duration": "3:08",
+    "artist": "Linkin Park",
+    "collaborators": [
+      "SRY4U"
+    ],
+    "streamingLinks": [
+      {
+        "platform": "SoundCloud",
+        "url": "https://soundcloud.com/sry4u/linkin-park-numb-sry4u-flip-1"
+      }
+    ],
+    "freeDownload": "https://laylo.com/laylo-sry4u/DnNGlM"
+  },
+  {
     "id": "dmx-x-gone-give-it-to-ya-sry4-x-mvtr-flip",
     "title": "DMX - X Gone Give It To Ya (SRY4U x MVTR FLIP)",
     "releaseDate": "2026-10-12",
