@@ -1,4 +1,5 @@
 ---
+import {formatDate} from '../lib/catalog';
 import SourceImage from './SourceImage.astro';
 import {videoPath,videoThumbnail} from '../data/videos';
 import type {Video} from '../data/videos';
@@ -12,7 +13,7 @@ const {video,index=0}=Astro.props;
    <span class="video-play" aria-hidden="true">▶</span>
    <span class="video-duration">{video.duration}</span>
   </div>
-  <div class="video-card-meta"><span>{video.kind}</span><time datetime={video.uploadDate}>{new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'}).format(new Date(video.uploadDate))}</time></div>
+  <div class="video-card-meta"><span>{video.kind}</span><time datetime={video.uploadDate}>{formatDate(video.uploadDate.slice(0,10))}</time></div>
   <h2>{video.title}</h2>
   <p>{video.description}</p>
   <span class="video-watch" aria-hidden="true">WATCH VIDEO ↗</span>

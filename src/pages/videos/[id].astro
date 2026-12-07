@@ -22,17 +22,17 @@ const timestamp=(start:number)=>`${Math.floor(start/60)}:${String(start%60).padS
   </div>
   <div class="watch-facts"><time datetime={video.uploadDate}>UPLOADED {formatDate(video.uploadDate.slice(0,10))}</time><span>{video.duration}</span><a href={youtubeUrl(video)} target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div>
   <p class="watch-description">{video.description}</p>
+  {video.transcript&&<details class="transcript" open>
+   <summary>SPOKEN TRANSCRIPT <span aria-hidden="true">＋</span></summary>
+   <p class="notes-intro">Spoken excerpts from YouTube’s automatic English captions. Captions may contain errors. Timestamps open YouTube. For the full caption track, open the video description on YouTube and choose “Show transcript”.</p>
+   <ol class="transcript-segments">{video.transcript.map(segment=><li><a href={`${youtubeUrl(video)}&t=${segment.start}s`} target="_blank" rel="noopener noreferrer" aria-label={`${timestamp(segment.start)} — open this moment on YouTube`}>{timestamp(segment.start)}</a><p>{segment.text}</p></li>)}</ol>
+  </details>}
   {video.setlist&&<section class="video-notes" aria-labelledby="setlist-heading">
    <div class="section-heading"><h2 id="setlist-heading">THE SET LIST</h2><p class="section-note">{video.setlist.length} ENTRIES / IN PLAY ORDER</p></div>
    <p class="notes-intro">Full tracklist supplied by SRY4U. Edits, doubles, and IDs are listed as provided.</p>
    <ol class="setlist">{video.setlist.map(track=><li>{track}</li>)}</ol>
   </section>}
   {video.kind==='DJ set'&&!video.setlist&&<section class="video-notes" aria-labelledby="setlist-heading"><h2 id="setlist-heading">THE SET LIST</h2><p class="notes-intro">A full tracklist for this set is not available yet.</p></section>}
-  {video.transcript&&<details class="transcript">
-   <summary>READ THE SPOKEN TRANSCRIPT <span aria-hidden="true">＋</span></summary>
-   <p class="notes-intro">Spoken sections from YouTube’s automatic English captions; music and lyric passages are omitted. Captions may contain errors. Select a timestamp to open that moment on YouTube.</p>
-   <ol class="transcript-segments">{video.transcript.map(segment=><li><a href={`${youtubeUrl(video)}&t=${segment.start}s`} target="_blank" rel="noopener noreferrer" aria-label={`${timestamp(segment.start)} — open this moment on YouTube`}>{timestamp(segment.start)}</a><p>{segment.text}</p></li>)}</ol>
-  </details>}
   <a class="text-link more-videos" href="/videos/">EXPLORE ALL VIDEOS ↗</a>
  </article>
 </Base>

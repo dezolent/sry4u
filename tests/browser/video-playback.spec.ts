@@ -1,10 +1,12 @@
 import {test,expect} from '@playwright/test';
+import {videos} from '../../src/data/videos';
 
 // External-service smoke check: opt in explicitly rather than making ordinary
 // CI depend on YouTube's network, ad delivery, or regional availability.
 test.skip(!process.env.YOUTUBE_PLAYBACK_SMOKE,'Set YOUTUBE_PLAYBACK_SMOKE=1 to test real YouTube playback.');
 
-for(const id of ['atonement-fox-theatre','atonement-session-1-1','sry4u-chomp-take-la','sanzu-minnesota']){
+
+for(const {id} of videos){
  test(`YouTube plays ${id} within its watch page`,async({page})=>{
   await page.goto(`/videos/${id}/`);
   const frame=page.frameLocator('.video-player iframe');

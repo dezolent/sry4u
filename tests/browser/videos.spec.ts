@@ -1,12 +1,14 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const paths=['atonement-fox-theatre','atonement-session-1-1','sry4u-chomp-take-la','sanzu-minnesota'];
+import {videos} from '../../src/data/videos';
 
-test('video collection links four thumbnails to dedicated watch pages',async({page})=>{
+const paths=videos.map(video=>video.id);
+
+test('video collection links thumbnails to dedicated watch pages',async({page})=>{
  await page.goto('/videos/');
  await expect(page.getByRole('heading',{level:1})).toContainText('VIDEOS');
- await expect(page.locator('.video-card')).toHaveCount(4);
+ await expect(page.locator('.video-card')).toHaveCount(paths.length);
  for(const path of paths){
   const card=page.locator(`.video-card:has(a[href="/videos/${path}/"])`);
   await expect(card.getByRole('img')).toBeVisible();
@@ -31,7 +33,7 @@ test('watch pages expose the video as their main entity, matching player and met
   expect(watchPage.mainEntity['@id']).toBe(video['@id']);
   expect(video.embedUrl).toBe(await player.getAttribute('src'));
   expect(video.name).toBe(await page.getByRole('heading',{level:1}).textContent());
-  expect(video.uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}T.*[+-]\d{2}:\d{2}$/);
+  expect(video.uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/);
   expect(video.duration).toMatch(/^PT\d+M\d+S$/);
   expect((await request.get(new URL(video.thumbnailUrl).pathname)).ok()).toBeTruthy();
   expect(video.contentUrl).toBeUndefined(); // A YouTube watch URL is not a media file URL.
@@ -40,16 +42,18 @@ test('watch pages expose the video as their main entity, matching player and met
  }
 });
 
-test('set list and collapsed spoken transcripts are readable without JavaScript',async({browser})=>{
+test('set list and expanded spoken transcripts are readable without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});
  const page=await context.newPage();
  await page.goto('http://localhost:4321/videos/atonement-session-1-1/');
  await expect(page.locator('.setlist li').first()).toContainText('SRY4U Massive Intro Edit');
  await expect(page.locator('.setlist li').last()).toContainText('Zeds Dead - Lost You');
- for(const path of ['sry4u-chomp-take-la','sanzu-minnesota']){
+ for(const path of ['atonement-session-1-1','sry4u-chomp-take-la','sanzu-minnesota']){
   await page.goto(`http://localhost:4321/videos/${path}/`);
   const details=page.locator('details.transcript');
-  await expect(details).not.toHaveAttribute('open');
+  await expect(details).toHaveAttribute('open');
+  await expect(details.locator('.transcript-segments li').first()).toBeVisible();
+  await details.locator('summary').click();
   await expect(details.locator('.transcript-segments')).not.toBeVisible();
   await details.locator('summary').click();
   await expect(details.locator('.transcript-segments')).toBeVisible();

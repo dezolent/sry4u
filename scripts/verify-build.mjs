@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';import {songs} from '../src/data/songs.ts';import {albums} from '../src/data/albums.ts';
 import sharp from 'sharp';
+import {videos,videoPath} from '../src/data/videos.ts';
 import coverPaths from '../src/data/cover-paths.json' with {type:'json'};
 await assert.rejects(fs.access('public/images/optimized'),{code:'ENOENT'});
 const root='dist';const sitemap=await fs.readFile(`${root}/sitemap-0.xml`,'utf8');const headers=await fs.readFile(`${root}/_headers`,'utf8');
@@ -31,7 +32,8 @@ await verifyPage('/','SRY4U');await verifyPage('/music/','Music');await verifyPa
 const collectionHtml=await verifyPage('/videos/','Videos');
 const parseGraph=html=>JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 const collection=parseGraph(collectionHtml).find(node=>node['@type']==='CollectionPage');
-assert.equal(collection.mainEntity.numberOfItems,4);
+assert.equal(collection.mainEntity.numberOfItems,videos.length);
+assert.deepEqual(collection.mainEntity.itemListElement.map(entry=>new URL(entry.url).pathname),videos.map(videoPath));
 assert.ok(headers.includes('frame-src https://www.youtube-nocookie.com;'),'YouTube embeds allowed by production CSP');
 for(const entry of collection.mainEntity.itemListElement){
  const route=new URL(entry.url).pathname;const html=await verifyPage(route,'SRY4U');const graph=parseGraph(html);

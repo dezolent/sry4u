@@ -1,4 +1,5 @@
-import {laTranscript,minnesotaTranscript} from './video-transcripts';
+import {laTranscript,minnesotaTranscript,sessionTranscript} from './video-transcripts.ts';
+import imports from './youtube-uploads.json' with {type:'json'};
 
 export interface Video {
  id:string;
@@ -7,14 +8,19 @@ export interface Video {
  description:string;
  uploadDate:string;
  duration:string;
- kind:'DJ set'|'Tour diary';
+ kind:'DJ set'|'Tour diary'|'Video';
  setlist?:string[];
  transcript?:{start:number;text:string}[];
 }
 
-// Titles, upload timestamps and durations verified against the official YouTube
-// watch pages on 2026-10-20. Session 1.1's tracklist was supplied by the artist.
-export const videos:Video[]=[
+// Newest first. Source details for each upload are recorded in VIDEO-SOURCES.md.
+const curatedVideos:Video[]=[
+ {
+  id:'kansas-city-vlog',youtubeId:'8FM0FhSXSDI',
+  title:'They Let Us Leave the State Unsupervised | SRY4U Kansas City Vlog',
+  description:'SRY4U stops for gas station chicken on the road to Kansas City for a night of dubstep at the Westport Bowery.',
+  uploadDate:'2026-12-06T15:00:08-08:00',duration:'7:56',kind:'Tour diary',
+ },
  {
   id:'atonement-fox-theatre',youtubeId:'Rm4InMsAwu8',
   title:'SRY4U — Atonement Session At The Fox Theatre',
@@ -25,7 +31,7 @@ export const videos:Video[]=[
   id:'atonement-session-1-1',youtubeId:'j-G--DZSBrA',
   title:'Atonement Session 1.1',
   description:'Step inside Atonement Session 1.1 as SRY4U turns a living room into a venue for a full DJ set.',
-  uploadDate:'2026-08-25T08:00:14-07:00',duration:'53:51',kind:'DJ set',
+  uploadDate:'2026-08-25T08:00:14-07:00',duration:'53:51',kind:'DJ set',transcript:sessionTranscript,
   setlist:[
    'SRY4U Massive Intro Edit Mystic Methods - War Pigs x NO - OFF x Warlord - Mr.',
    'Snazzy x llTYX - Knightout x Beastboi - Crunk',
@@ -91,6 +97,13 @@ export const videos:Video[]=[
   uploadDate:'2025-04-12T10:43:55-07:00',duration:'4:41',kind:'Tour diary',transcript:minnesotaTranscript,
  },
 ];
+
+const importedVideos:Omit<Video,'kind'>[]=imports;
+const curatedIds=new Set(curatedVideos.map(video=>video.youtubeId));
+export const videos:Video[]=[
+ ...curatedVideos,
+ ...importedVideos.filter(video=>!curatedIds.has(video.youtubeId)).map(video=>({...video,kind:'Video' as const})),
+].sort((a,b)=>Date.parse(b.uploadDate)-Date.parse(a.uploadDate));
 
 export const videoPath=(video:Video)=>`/videos/${video.id}/`;
 export const videoThumbnail=(video:Video)=>`/images/video-thumbnails/${video.id}.jpg`;

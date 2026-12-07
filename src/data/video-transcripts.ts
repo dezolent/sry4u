@@ -1,7 +1,34 @@
 // Spoken portions of YouTube's English auto-generated captions, checked
-// 2026-10-20 in the public transcript panels. Music/lyric passages omitted.
+// 2026-12-07 in the public transcript panels. Music/lyric passages omitted.
 // Preserve the source's uncertain wording and censored speech; these are not
 // artist-reviewed transcripts. Timestamps refer to the original uploads.
+export const sessionTranscript=[
+ {start:5,text:"green light."},
+ {start:7,text:"All right, let's do this [__] Thank you guys for coming."},
+ {start:544,text:"How the [__] are we feeling? More beards. More beards. More beards."},
+ {start:1458,text:"Yo, thank you guys so [__] much for"},
+ {start:1461,text:"[music] coming through today. This [__]"},
+ {start:1462,text:"is so fun, bro. Heat."},
+ {start:1654,text:"Wa. [screaming]"},
+ {start:1655,text:"[cheering]"},
+ {start:1657,text:"I forgot I was supposed to double this song."},
+ {start:1661,text:"Holy [__]"},
+ {start:1832,text:"Oh my god, I'm making [applause] so many"},
+ {start:1837,text:"[cheering]"},
+ {start:1839,text:"[__] boo. God damn, I suck. [music]"},
+ {start:2328,text:"Let's go."},
+ {start:2622,text:"Y'all better be atoning yourselves right now. [music]"},
+ {start:2950,text:"Yo, Hags, where the [__] is Hags? Hags, our [__] song is not supported."},
+ {start:2958,text:"It's not It's It's E8305, dude. God damn it. God damn it. Sorry."},
+ {start:2995,text:"Yo, I need everybody in here for this one."},
+ {start:3089,text:"[cheering]"},
+ {start:3092,text:"Thank you guys for being here. I I'm gonna do this one more."},
+ {start:3106,text:"This [__] here feels like the whole entire like the whole entire"},
+ {start:3194,text:"Let's open the door and have a million beers."},
+ {start:3199,text:"Yeah. [screaming] Oh yeah."},
+ {start:3215,text:"Oh yeah. God damn. That's so good. Oh yeah."},
+];
+
 export const laTranscript=[
  {start:12,text:"Unfortunately, we went out last night, Subsidia popup takeover, whatever at Larmer Lounge, and I'm hurting pretty bad, but we're here."},
  {start:25,text:"Let's go, baby. LA time."},

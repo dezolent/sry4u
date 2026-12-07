@@ -14,7 +14,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "covers": "node --experimental-strip-types scripts/sync-covers.mjs",
-    "verify:build": "node --experimental-strip-types scripts/verify-build.mjs"
+    "verify:build": "node --experimental-strip-types scripts/verify-build.mjs",
+    "videos:sync": "node --experimental-strip-types scripts/sync-youtube.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -26,6 +27,7 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
+    "fast-xml-parser": "^5.12.1",
     "typescript": "^6.0.3"
   }
 }
