@@ -1,10 +1,9 @@
 # Video sources
 
-The first four uploads were checked against the official [SRY4U Videos tab](https://www.youtube.com/@SRY4U_MUSIC/videos) on October 20, 2026. The Kansas City vlog was checked against its watch page on December 7, 2026. That page exposed no caption tracks or public transcript.
+The first four uploads were checked against the official [SRY4U Videos tab](https://www.youtube.com/@SRY4U_MUSIC/videos) on October 20, 2026.
 
 | Video | Source | Upload date | Duration |
 | --- | --- | --- | --- |
-| They Let Us Leave the State Unsupervised &#124; SRY4U Kansas City Vlog | https://www.youtube.com/watch?v=8FM0FhSXSDI | 2026-12-06 | 7:56 |
 | SRY4U — Atonement Session At The Fox Theatre | https://www.youtube.com/watch?v=Rm4InMsAwu8 | 2026-09-07 | 55:40 |
 | Atonement Session 1.1 | https://www.youtube.com/watch?v=j-G--DZSBrA | 2026-08-25 | 53:51 |
 | SRY4U & CHOMP TAKE LA | https://www.youtube.com/watch?v=qQVPS3raHG0 | 2026-08-13 | 5:03 |

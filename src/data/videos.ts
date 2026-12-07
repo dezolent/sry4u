@@ -16,12 +16,6 @@ export interface Video {
 // Newest first. Source details for each upload are recorded in VIDEO-SOURCES.md.
 const curatedVideos:Video[]=[
  {
-  id:'kansas-city-vlog',youtubeId:'8FM0FhSXSDI',
-  title:'They Let Us Leave the State Unsupervised | SRY4U Kansas City Vlog',
-  description:'SRY4U stops for gas station chicken on the road to Kansas City for a night of dubstep at the Westport Bowery.',
-  uploadDate:'2026-12-06T15:00:08-08:00',duration:'7:56',kind:'Tour diary',
- },
- {
   id:'atonement-fox-theatre',youtubeId:'Rm4InMsAwu8',
   title:'SRY4U — Atonement Session At The Fox Theatre',
   description:'Watch SRY4U’s Atonement set at the Fox Theatre in Boulder, Colorado, supporting Hostage Situation.',
