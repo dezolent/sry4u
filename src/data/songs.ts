@@ -3,6 +3,27 @@ import type { Song } from "./types";
 /** Public catalog checked 2026-10-06 (America/New_York). See SOURCES.md. */
 export const songs: Song[] = [
   {
+    "id": "flyleaf-all-around-me-sry4u-flip",
+    "title": "Flyleaf - All Around Me (SRY4U FLIP)",
+    "releaseDate": "2026-12-08",
+    "coverArt": "https://i1.sndcdn.com/artworks-h22AHHPXrQWYkjcg-CGl7zg-t500x500.jpg",
+    "genres": [
+      "Dubstep"
+    ],
+    "duration": "2:44",
+    "artist": "Flyleaf",
+    "collaborators": [
+      "SRY4U"
+    ],
+    "streamingLinks": [
+      {
+        "platform": "SoundCloud",
+        "url": "https://soundcloud.com/sry4u/flyleaf-all-around-me-sry4u"
+      }
+    ],
+    "freeDownload": "https://laylo.com/laylo-sry4u/tc2Yik"
+  },
+  {
     "id": "linkin-park-numb-sry4u-flip",
     "title": "Linkin Park - Numb (SRY4U FLIP)",
     "releaseDate": "2026-11-24",
